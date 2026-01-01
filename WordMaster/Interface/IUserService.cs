@@ -34,5 +34,13 @@ namespace WordMaster.Interface
         /// <param name="userId">Kullanıcı ID</param>
         /// <returns>Başarı mesajı</returns>
         string LoadUserGoals(int userId);
+
+        /// <summary>
+        /// Kullanıcı istatistiklerini (Streak ve Level) günceller
+        /// </summary>
+        /// <param name="userId">Kullanıcı ID</param>
+        /// <param name="scoreToAdd">Eklenecek puan</param>
+        /// <param name="isQuizCompleted">Quiz tamamlandı mı?</param>
+        void UpdateUserStats(int userId, int scoreToAdd, bool isQuizCompleted);
     }
 }

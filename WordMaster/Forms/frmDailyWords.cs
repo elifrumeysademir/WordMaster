@@ -84,7 +84,10 @@ namespace WordMaster.Forms
 
         private void btnStartQuiz_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Quiz ekranı hazırlanıyor...");
+            frmQuiz quiz = new frmQuiz(_dailyWords);
+            this.Hide();
+            quiz.ShowDialog();
+            this.Close(); // DailyWords kapanır, Dashboard'a döner
         }
 
         private void btnBack_Click(object sender, EventArgs e)

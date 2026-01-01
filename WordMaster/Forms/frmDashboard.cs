@@ -86,13 +86,17 @@ namespace WordMaster.Forms
         private void btnStartDaily_Click(object sender, EventArgs e)
         {
             frmDailyWords dailyWords = new frmDailyWords();
-            dailyWords.Show();
-            this.Hide(); 
+            this.Hide();
+            dailyWords.ShowDialog();
+            this.Show();
+            LoadDashboardData(); // Dashboard verilerini güncelle (Quiz sonrası puan değişmiş olabilir) 
         }
 
         private void btnSettings_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Ayarlar ekranı yakında eklenecek!", "Ayarlar");
+            frmSettings settings = new frmSettings();
+            settings.ShowDialog();
+            LoadDashboardData(); // Hedef değişmiş olabilir
         }
 
         private void btnLogout_Click(object sender, EventArgs e)
