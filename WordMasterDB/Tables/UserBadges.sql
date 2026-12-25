@@ -1,0 +1,8 @@
+﻿CREATE TABLE dbo.UserBadges
+(
+    UserID INT NOT NULL CONSTRAINT FK_UserBadges_Users FOREIGN KEY REFERENCES dbo.Users(UserID),
+    BadgeID INT NOT NULL CONSTRAINT FK_UserBadges_Badges FOREIGN KEY REFERENCES dbo.Badges(BadgeID),
+    EarnedAt DATETIME NOT NULL CONSTRAINT DF_UserBadges_EarnedAt DEFAULT GETDATE(),
+    CONSTRAINT PK_UserBadges PRIMARY KEY (UserID, BadgeID)
+);
+GO

@@ -1,0 +1,9 @@
+﻿CREATE TABLE dbo.Badges
+(
+    BadgeID INT PRIMARY KEY IDENTITY(1,1),
+    Code NVARCHAR(30) NOT NULL CONSTRAINT UQ_Badges_Code UNIQUE,
+    Name NVARCHAR(50) NOT NULL,
+    Description NVARCHAR(200) NULL,
+    RequiredValue INT NOT NULL CONSTRAINT DF_Badges_Required DEFAULT 1
+);
+GO

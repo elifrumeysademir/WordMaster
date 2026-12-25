@@ -5,10 +5,13 @@
 AS
 BEGIN
     SET NOCOUNT ON;
-    
-    INSERT INTO dbo.Users (Username, PasswordHash, Email)
-    VALUES (@Username, @PasswordHash, @Email);
-    
+
+    -- Sistemdeki ilk kullanıcı yönetici olur (yeni kurulumda kelime ve kategori yönetimi için)
+    DECLARE @Role NVARCHAR(20) = CASE WHEN EXISTS (SELECT 1 FROM dbo.Users) THEN 'User' ELSE 'Admin' END;
+
+    INSERT INTO dbo.Users (Username, PasswordHash, Email, Role)
+    VALUES (@Username, @PasswordHash, @Email, @Role);
+
     SELECT SCOPE_IDENTITY() AS UserID;  -- Yeni oluşturulan UserID'yi döndür
 END
 GO
