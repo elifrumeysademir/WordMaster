@@ -1,8 +1,10 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
 using WordMaster.Common;
 using WordMaster.Interface;
+using WordMaster.Models;
 
 namespace WordMaster.Service
 {
@@ -16,28 +18,74 @@ namespace WordMaster.Service
         /// </summary>
         public DataTable GetDailyWords(int userId, int count = 10)
         {
+            // Hata yutulmaz: form kullanıcıya gerçek nedeni gösterir
             DataTable dt = new DataTable();
-            try
+            using (SqlConnection conn = SConnection.GetConnection())
+            using (SqlCommand cmd = new SqlCommand("dbo.sp_GetDailyWords", conn))
             {
-                using (SqlConnection conn = SConnection.GetConnection())
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.Parameters.AddWithValue("@UserID", userId);
+                cmd.Parameters.AddWithValue("@Count", count);
+                using (SqlDataAdapter da = new SqlDataAdapter(cmd))
                 {
-                    conn.Open();
-                    using (SqlCommand cmd = new SqlCommand("dbo.sp_GetDailyWords", conn))
-                    {
-                        cmd.CommandType = CommandType.StoredProcedure;
-                        cmd.Parameters.AddWithValue("@UserID", userId);
-                        cmd.Parameters.AddWithValue("@Count", count);
-
-                        using (SqlDataAdapter da = new SqlDataAdapter(cmd))
-                        {
-                            da.Fill(dt);
-                        }
-                    }
+                    da.Fill(dt);
                 }
             }
-            catch (Exception)
+            return dt;
+        }
+
+        public List<Word> GetPlacementWords(CefrLevel level, int count)
+        {
+            const string sql = @"
+                SELECT TOP (@Count) w.WordID, w.EnglishWord, w.TurkishMeaning, w.Definition, w.ExampleSentence,
+                       w.Pronunciation, w.CefrLevel, w.PartOfSpeech, c.Name AS CategoryName
+                FROM dbo.Words w
+                LEFT JOIN dbo.Categories c ON c.CategoryID = w.CategoryID
+                WHERE w.CreatedByUserID IS NULL AND w.CefrLevel = @Level
+                ORDER BY NEWID()";
+
+            DataTable dt = new DataTable();
+            using (SqlConnection conn = SConnection.GetConnection())
+            using (SqlCommand cmd = new SqlCommand(sql, conn))
             {
-                dt.Rows.Clear();
+                cmd.Parameters.AddWithValue("@Count", count);
+                cmd.Parameters.AddWithValue("@Level", level.ToString());
+                using (SqlDataAdapter da = new SqlDataAdapter(cmd))
+                {
+                    da.Fill(dt);
+                }
+            }
+
+            List<Word> words = new List<Word>();
+            foreach (DataRow row in dt.Rows) words.Add(Models.Questions.QuestionFactory.WordFromRow(row));
+            return words;
+        }
+
+        /// <summary>
+        /// Zayıf kelimeler: sık yanlış yapılan ve son cevabı yanlış olan kelimeler (pratik modu için)
+        /// </summary>
+        public DataTable GetWeakWords(int userId, int count)
+        {
+            string sql = @"
+                SELECT TOP (@Count) w.WordID, w.EnglishWord, w.TurkishMeaning, w.Definition, w.ExampleSentence,
+                       w.Pronunciation, w.CefrLevel, w.PartOfSpeech, c.Name AS CategoryName,
+                       up.EaseFactor, up.Interval, up.RepetitionCount
+                FROM dbo.UserProgress up
+                JOIN dbo.Words w ON w.WordID = up.WordID
+                LEFT JOIN dbo.Categories c ON c.CategoryID = w.CategoryID
+                WHERE up.UserID = @UserID AND " + StatsService.WeakWordCondition + @"
+                ORDER BY up.WrongCount - up.CorrectCount DESC, NEWID()";
+
+            DataTable dt = new DataTable();
+            using (SqlConnection conn = SConnection.GetConnection())
+            using (SqlCommand cmd = new SqlCommand(sql, conn))
+            {
+                cmd.Parameters.AddWithValue("@UserID", userId);
+                cmd.Parameters.AddWithValue("@Count", count);
+                using (SqlDataAdapter da = new SqlDataAdapter(cmd))
+                {
+                    da.Fill(dt);
+                }
             }
             return dt;
         }
@@ -90,7 +138,7 @@ namespace WordMaster.Service
                                     insertCmd.Parameters.AddWithValue("@WordID", wordId);
                                     insertCmd.ExecuteNonQuery();
                                 }
-                                return "OK"; // İlk kayıt yapıldı, algoritma sonraki sefer çalışacak
+                                // Kayıt başlangıç değerleriyle oluştu; ilk cevap da aşağıda işlenir
                             }
                         }
                     }
@@ -136,8 +184,80 @@ namespace WordMaster.Service
             }
             catch (Exception ex)
             {
+                Log.Error("Kelime ilerlemesi kaydedilemedi", ex);
                 return "Hata: " + ex.Message;
             }
+        }
+
+        /// <summary>
+        /// Yanlış şıklar: önce aynı kelime türünden (isim/fiil/sıfat) rastgele Türkçe anlamlar.
+        /// Sorulan İngilizce kelimenin diğer anlamları şık olarak çıkmaz (ör. book: kitap / rezervasyon yaptırmak).
+        /// </summary>
+        public List<string> GetWrongMeanings(Word word, int count)
+        {
+            if (word == null) throw new ArgumentNullException("word");
+
+            const string query = @"
+                SELECT TOP (@Count) t.TurkishMeaning
+                FROM (SELECT TurkishMeaning,
+                             MIN(CASE WHEN PartOfSpeech = @PartOfSpeech THEN 0 ELSE 1 END) AS Priority
+                      FROM dbo.Words
+                      WHERE CreatedByUserID IS NULL
+                        AND TurkishMeaning NOT IN (SELECT TurkishMeaning FROM dbo.Words WHERE EnglishWord = @English)
+                        AND TurkishMeaning <> @Correct
+                      GROUP BY TurkishMeaning) t
+                ORDER BY t.Priority, NEWID()";
+
+            List<string> meanings = new List<string>();
+            try
+            {
+                using (SqlConnection conn = SConnection.GetConnection())
+                using (SqlCommand cmd = new SqlCommand(query, conn))
+                {
+                    cmd.Parameters.AddWithValue("@Count", count);
+                    cmd.Parameters.AddWithValue("@English", word.EnglishWord);
+                    cmd.Parameters.AddWithValue("@Correct", word.TurkishMeaning);
+                    cmd.Parameters.AddWithValue("@PartOfSpeech",
+                        string.IsNullOrWhiteSpace(word.PartOfSpeech) ? (object)DBNull.Value : word.PartOfSpeech);
+                    conn.Open();
+                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        while (reader.Read()) meanings.Add(reader.GetString(0));
+                    }
+                }
+            }
+            catch (SqlException ex)
+            {
+                Log.Warning("Yanlış şıklar okunamadı", ex);
+                meanings.Clear(); // Şık bulunamazsa quiz yazmalı soruya geçer
+            }
+            return meanings;
+        }
+
+        public List<string> GetEnglishWordsForMeaning(string turkishMeaning)
+        {
+            List<string> words = new List<string>();
+            if (string.IsNullOrWhiteSpace(turkishMeaning)) return words;
+            try
+            {
+                using (SqlConnection conn = SConnection.GetConnection())
+                using (SqlCommand cmd = new SqlCommand(
+                    "SELECT DISTINCT EnglishWord FROM dbo.Words WHERE TurkishMeaning = @Meaning", conn))
+                {
+                    cmd.Parameters.AddWithValue("@Meaning", turkishMeaning);
+                    conn.Open();
+                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        while (reader.Read()) words.Add(reader.GetString(0));
+                    }
+                }
+            }
+            catch (SqlException ex)
+            {
+                Log.Warning("Alternatif anlamlar okunamadı", ex);
+                words.Clear(); // Alternatif bulunamazsa yalnızca kelimenin kendisi doğru kabul edilir
+            }
+            return words;
         }
 
         /// <summary>
@@ -170,8 +290,9 @@ namespace WordMaster.Service
                     }
                 }
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Log.Warning("Kullanıcı istatistikleri okunamadı", ex);
                 dt.Rows.Clear();
             }
             return dt;
