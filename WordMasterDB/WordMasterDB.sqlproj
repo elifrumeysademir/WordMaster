@@ -65,6 +65,12 @@
     <Build Include="Tables\Words.sql" />
     <Build Include="Tables\UserProgress.sql" />
     <Build Include="Tables\DailyGoals.sql" />
+    <Build Include="Tables\Categories.sql" />
+    <Build Include="Tables\QuizSessions.sql" />
+    <Build Include="Tables\QuizAnswers.sql" />
+    <Build Include="Tables\Badges.sql" />
+    <Build Include="Tables\UserBadges.sql" />
+    <Build Include="Tables\AiChatHistory.sql" />
     <Build Include="Stored Procedures\sp_InsertUser.sql" />
     <Build Include="Stored Procedures\sp_CheckUserLogin.sql" />
     <Build Include="Stored Procedures\sp_GetDailyWords.sql" />
@@ -72,6 +78,12 @@
     <Build Include="Stored Procedures\sp_InsertOrUpdateDailyGoals.sql" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Scripts\InsertSampleWords.sql" />
+    <None Include="Kurulum.sql" />
+    <None Include="Scripts\02_Veritabani_Guncelle.sql" />
+    <None Include="Scripts\03_Kelime_Seti.sql" />
+    <None Include="Scripts\04_Seviye_Sistemi.sql" />
+    <None Include="Scripts\05_Ilk_Acilis.sql" />
+    <None Include="Scripts\06_Kelime_Seti_2000.sql" />
+    <None Include="Scripts\07_Turkce_Karakter_Duzeltme.sql" />
   </ItemGroup>
 </Project>

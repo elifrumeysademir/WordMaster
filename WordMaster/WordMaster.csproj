@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
@@ -12,6 +12,9 @@
     <FileAlignment>512</FileAlignment>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
     <Deterministic>true</Deterministic>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <PlatformTarget>AnyCPU</PlatformTarget>
@@ -33,82 +36,181 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="DevExpress.Charts.v25.2.Core, Version=25.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
-    <Reference Include="DevExpress.Data.Desktop.v25.2, Version=25.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
-      <HintPath>..\packages\DevExpress.Data.Desktop.25.2.3\lib\net462\DevExpress.Data.Desktop.v25.2.dll</HintPath>
+    <Reference Include="BouncyCastle.Cryptography, Version=2.0.0.0, Culture=neutral, PublicKeyToken=072edcf4a5328938, processorArchitecture=MSIL">
+      <HintPath>..\packages\BouncyCastle.Cryptography.2.7.0\lib\net461\BouncyCastle.Cryptography.dll</HintPath>
     </Reference>
-    <Reference Include="DevExpress.Data.v25.2, Version=25.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
-      <HintPath>..\packages\DevExpress.Data.25.2.3\lib\net462\DevExpress.Data.v25.2.dll</HintPath>
+    <Reference Include="DevExpress.Charts.v26.2.Core, Version=26.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Charts.Core.26.2.3\lib\net462\DevExpress.Charts.v26.2.Core.dll</HintPath>
     </Reference>
-    <Reference Include="DevExpress.Drawing.v25.2, Version=25.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
-      <HintPath>..\packages\DevExpress.Drawing.25.2.3\lib\net462\DevExpress.Drawing.v25.2.dll</HintPath>
+    <Reference Include="DevExpress.CodeParser.v26.2, Version=26.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.CodeParser.26.2.3\lib\net462\DevExpress.CodeParser.v26.2.dll</HintPath>
     </Reference>
-    <Reference Include="DevExpress.Office.v25.2.Core, Version=25.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
-      <HintPath>..\packages\DevExpress.Office.Core.25.2.3\lib\net462\DevExpress.Office.v25.2.Core.dll</HintPath>
+    <Reference Include="DevExpress.Data.Desktop.v26.2, Version=26.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Data.Desktop.26.2.3\lib\net462\DevExpress.Data.Desktop.v26.2.dll</HintPath>
     </Reference>
-    <Reference Include="DevExpress.Pdf.v25.2.Core, Version=25.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
-      <HintPath>..\packages\DevExpress.Pdf.Core.25.2.3\lib\net462\DevExpress.Pdf.v25.2.Core.dll</HintPath>
+    <Reference Include="DevExpress.Data.v26.2, Version=26.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Data.26.2.3\lib\net462\DevExpress.Data.v26.2.dll</HintPath>
     </Reference>
-    <Reference Include="DevExpress.Pdf.v25.2.Drawing, Version=25.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
-      <HintPath>..\packages\DevExpress.Pdf.Drawing.25.2.3\lib\net462\DevExpress.Pdf.v25.2.Drawing.dll</HintPath>
+    <Reference Include="DevExpress.DataAccess.v26.2, Version=26.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.DataAccess.26.2.3\lib\net462\DevExpress.DataAccess.v26.2.dll</HintPath>
     </Reference>
-    <Reference Include="DevExpress.PivotGrid.v25.2.Core, Version=25.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
-      <HintPath>..\packages\DevExpress.PivotGrid.Core.25.2.3\lib\net462\DevExpress.PivotGrid.v25.2.Core.dll</HintPath>
+    <Reference Include="DevExpress.DataAccess.v26.2.UI, Version=26.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.DataAccess.UI.26.2.3\lib\net462\DevExpress.DataAccess.v26.2.UI.dll</HintPath>
     </Reference>
-    <Reference Include="DevExpress.Printing.v25.2.Core, Version=25.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
-      <HintPath>..\packages\DevExpress.Printing.Core.25.2.3\lib\net462\DevExpress.Printing.v25.2.Core.dll</HintPath>
+    <Reference Include="DevExpress.DataVisualization.v26.2.Core, Version=26.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.DataVisualization.Core.26.2.3\lib\net462\DevExpress.DataVisualization.v26.2.Core.dll</HintPath>
     </Reference>
-    <Reference Include="DevExpress.RichEdit.v25.2.Core, Version=25.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
-      <HintPath>..\packages\DevExpress.RichEdit.Core.25.2.3\lib\net462\DevExpress.RichEdit.v25.2.Core.dll</HintPath>
+    <Reference Include="DevExpress.Diagram.v26.2.Core, Version=26.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Diagram.Core.26.2.3\lib\net462\DevExpress.Diagram.v26.2.Core.dll</HintPath>
     </Reference>
-    <Reference Include="DevExpress.RichEdit.v25.2.Export, Version=25.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
-      <HintPath>..\packages\DevExpress.RichEdit.Export.25.2.3\lib\net462\DevExpress.RichEdit.v25.2.Export.dll</HintPath>
+    <Reference Include="DevExpress.Drawing.v26.2, Version=26.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Drawing.26.2.3\lib\net462\DevExpress.Drawing.v26.2.dll</HintPath>
     </Reference>
-    <Reference Include="DevExpress.Sparkline.v25.2.Core, Version=25.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
-      <HintPath>..\packages\DevExpress.Sparkline.Core.25.2.3\lib\net462\DevExpress.Sparkline.v25.2.Core.dll</HintPath>
+    <Reference Include="DevExpress.Images.v26.2, Version=26.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Images.26.2.3\lib\net462\DevExpress.Images.v26.2.dll</HintPath>
     </Reference>
-    <Reference Include="DevExpress.Utils.v25.2, Version=25.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
-      <HintPath>..\packages\DevExpress.Utils.25.2.3\lib\net462\DevExpress.Utils.v25.2.dll</HintPath>
+    <Reference Include="DevExpress.Office.v26.2.Core, Version=26.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Office.Core.26.2.3\lib\net462\DevExpress.Office.v26.2.Core.dll</HintPath>
     </Reference>
-    <Reference Include="DevExpress.XtraBars.v25.2, Version=25.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
-      <HintPath>..\packages\DevExpress.Win.Navigation.25.2.3\lib\net462\DevExpress.XtraBars.v25.2.dll</HintPath>
+    <Reference Include="DevExpress.Pdf.v26.2.Core, Version=26.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Pdf.Core.26.2.3\lib\net462\DevExpress.Pdf.v26.2.Core.dll</HintPath>
     </Reference>
-    <Reference Include="DevExpress.XtraCharts.v25.2, Version=25.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
-    <Reference Include="DevExpress.XtraCharts.v25.2.UI, Version=25.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
-    <Reference Include="DevExpress.XtraCharts.v25.2.Wizard, Version=25.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
-    <Reference Include="DevExpress.XtraEditors.v25.2, Version=25.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
-      <HintPath>..\packages\DevExpress.Win.Navigation.25.2.3\lib\net462\DevExpress.XtraEditors.v25.2.dll</HintPath>
+    <Reference Include="DevExpress.Pdf.v26.2.Drawing, Version=26.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Pdf.Drawing.26.2.3\lib\net462\DevExpress.Pdf.v26.2.Drawing.dll</HintPath>
     </Reference>
-    <Reference Include="DevExpress.XtraGrid.v25.2, Version=25.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
-      <HintPath>..\packages\DevExpress.Win.Grid.25.2.3\lib\net462\DevExpress.XtraGrid.v25.2.dll</HintPath>
+    <Reference Include="DevExpress.PivotGrid.v26.2.Core, Version=26.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.PivotGrid.Core.26.2.3\lib\net462\DevExpress.PivotGrid.v26.2.Core.dll</HintPath>
     </Reference>
-    <Reference Include="DevExpress.XtraLayout.v25.2, Version=25.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
-      <HintPath>..\packages\DevExpress.Win.Navigation.25.2.3\lib\net462\DevExpress.XtraLayout.v25.2.dll</HintPath>
+    <Reference Include="DevExpress.Printing.v26.2.Core, Version=26.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Printing.Core.26.2.3\lib\net462\DevExpress.Printing.v26.2.Core.dll</HintPath>
     </Reference>
-    <Reference Include="DevExpress.XtraNavBar.v25.2, Version=25.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
-      <HintPath>..\packages\DevExpress.Win.25.2.3\lib\net462\DevExpress.XtraNavBar.v25.2.dll</HintPath>
+    <Reference Include="DevExpress.RichEdit.v26.2.Core, Version=26.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.RichEdit.Core.26.2.3\lib\net462\DevExpress.RichEdit.v26.2.Core.dll</HintPath>
     </Reference>
-    <Reference Include="DevExpress.XtraPivotGrid.v25.2, Version=25.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
-      <HintPath>..\packages\DevExpress.Win.PivotGrid.25.2.3\lib\net462\DevExpress.XtraPivotGrid.v25.2.dll</HintPath>
+    <Reference Include="DevExpress.RichEdit.v26.2.Export, Version=26.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.RichEdit.Export.26.2.3\lib\net462\DevExpress.RichEdit.v26.2.Export.dll</HintPath>
     </Reference>
-    <Reference Include="DevExpress.XtraPrinting.v25.2, Version=25.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
-      <HintPath>..\packages\DevExpress.Win.Printing.25.2.3\lib\net462\DevExpress.XtraPrinting.v25.2.dll</HintPath>
+    <Reference Include="DevExpress.Sparkline.v26.2.Core, Version=26.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Sparkline.Core.26.2.3\lib\net462\DevExpress.Sparkline.v26.2.Core.dll</HintPath>
     </Reference>
-    <Reference Include="DevExpress.XtraTreeList.v25.2, Version=25.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
-      <HintPath>..\packages\DevExpress.Win.TreeList.25.2.3\lib\net462\DevExpress.XtraTreeList.v25.2.dll</HintPath>
+    <Reference Include="DevExpress.Utils.v26.2, Version=26.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Utils.26.2.3\lib\net462\DevExpress.Utils.v26.2.dll</HintPath>
     </Reference>
-    <Reference Include="DevExpress.XtraVerticalGrid.v25.2, Version=25.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
-      <HintPath>..\packages\DevExpress.Win.VerticalGrid.25.2.3\lib\net462\DevExpress.XtraVerticalGrid.v25.2.dll</HintPath>
+    <Reference Include="DevExpress.Utils.v26.2.UI, Version=26.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Utils.UI.26.2.3\lib\net462\DevExpress.Utils.v26.2.UI.dll</HintPath>
     </Reference>
-    <Reference Include="DevExpress.XtraWizard.v25.2, Version=25.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
-      <HintPath>..\packages\DevExpress.Win.25.2.3\lib\net462\DevExpress.XtraWizard.v25.2.dll</HintPath>
+    <Reference Include="DevExpress.Xpo.v26.2, Version=26.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Xpo.26.2.3\lib\net462\DevExpress.Xpo.v26.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.XtraBars.v26.2, Version=26.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Win.Navigation.26.2.3\lib\net462\DevExpress.XtraBars.v26.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.XtraCharts.v26.2, Version=26.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Charts.26.2.3\lib\net462\DevExpress.XtraCharts.v26.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.XtraCharts.v26.2.Extensions, Version=26.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Win.Charts.26.2.3\lib\net462\DevExpress.XtraCharts.v26.2.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.XtraCharts.v26.2.UI, Version=26.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Win.Charts.26.2.3\lib\net462\DevExpress.XtraCharts.v26.2.UI.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.XtraCharts.v26.2.Wizard, Version=26.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Win.Charts.26.2.3\lib\net462\DevExpress.XtraCharts.v26.2.Wizard.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.XtraDiagram.v26.2, Version=26.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Win.Diagram.26.2.3\lib\net462\DevExpress.XtraDiagram.v26.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.XtraEditors.v26.2, Version=26.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Win.Navigation.26.2.3\lib\net462\DevExpress.XtraEditors.v26.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.XtraGrid.v26.2, Version=26.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Win.Grid.26.2.3\lib\net462\DevExpress.XtraGrid.v26.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.XtraLayout.v26.2, Version=26.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Win.Navigation.26.2.3\lib\net462\DevExpress.XtraLayout.v26.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.XtraNavBar.v26.2, Version=26.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Win.26.2.3\lib\net462\DevExpress.XtraNavBar.v26.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.XtraPivotGrid.v26.2, Version=26.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Win.PivotGrid.26.2.3\lib\net462\DevExpress.XtraPivotGrid.v26.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.XtraPrinting.v26.2, Version=26.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Win.Printing.26.2.3\lib\net462\DevExpress.XtraPrinting.v26.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.XtraRichEdit.v26.2, Version=26.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Win.RichEdit.26.2.3\lib\net462\DevExpress.XtraRichEdit.v26.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.XtraTreeList.v26.2, Version=26.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Win.TreeList.26.2.3\lib\net462\DevExpress.XtraTreeList.v26.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.XtraVerticalGrid.v26.2, Version=26.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Win.VerticalGrid.26.2.3\lib\net462\DevExpress.XtraVerticalGrid.v26.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.XtraWizard.v26.2, Version=26.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Win.26.2.3\lib\net462\DevExpress.XtraWizard.v26.2.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.AsyncInterfaces, Version=10.0.0.16, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Bcl.AsyncInterfaces.10.0.16\lib\net462\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Configuration, Version=10.0.0.16, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Configuration.10.0.16\lib\net462\Microsoft.Extensions.Configuration.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Configuration.Abstractions, Version=10.0.0.16, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Configuration.Abstractions.10.0.16\lib\net462\Microsoft.Extensions.Configuration.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Configuration.FileExtensions, Version=10.0.0.16, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Configuration.FileExtensions.10.0.16\lib\net462\Microsoft.Extensions.Configuration.FileExtensions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Configuration.Json, Version=10.0.0.16, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Configuration.Json.10.0.16\lib\net462\Microsoft.Extensions.Configuration.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.FileProviders.Abstractions, Version=10.0.0.16, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.FileProviders.Abstractions.10.0.16\lib\net462\Microsoft.Extensions.FileProviders.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.FileProviders.Physical, Version=10.0.0.16, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.FileProviders.Physical.10.0.16\lib\net462\Microsoft.Extensions.FileProviders.Physical.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.FileSystemGlobbing, Version=10.0.0.16, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.FileSystemGlobbing.10.0.16\lib\net462\Microsoft.Extensions.FileSystemGlobbing.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Primitives, Version=10.0.0.16, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Primitives.10.0.16\lib\net462\Microsoft.Extensions.Primitives.dll</HintPath>
     </Reference>
     <Reference Include="System" />
+    <Reference Include="System.Buffers, Version=4.0.5.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Buffers.4.6.1\lib\net462\System.Buffers.dll</HintPath>
+    </Reference>
     <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System.Configuration" />
     <Reference Include="System.Core" />
     <Reference Include="System.Data.Linq" />
+    <Reference Include="System.IO.Pipelines, Version=10.0.0.16, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.IO.Pipelines.10.0.16\lib\net462\System.IO.Pipelines.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Memory, Version=4.0.5.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Memory.4.6.3\lib\net462\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.6.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Numerics.Vectors.4.6.1\lib\net462\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=6.0.3.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.6.1.2\lib\net462\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http" />
     <Reference Include="System.Speech" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Text.Encodings.Web, Version=10.0.0.16, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Text.Encodings.Web.10.0.16\lib\net462\System.Text.Encodings.Web.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Text.Json, Version=10.0.0.16, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Text.Json.10.0.16\lib\net462\System.Text.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.4.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Threading.Tasks.Extensions.4.6.3\lib\net462\System.Threading.Tasks.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ValueTuple" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="System.Data" />
@@ -122,41 +224,90 @@
     <Compile Include="Common\SConnection.cs" />
     <Compile Include="Common\SCurrentUser.cs" />
     <Compile Include="Common\SPasswordHelper.cs" />
-    <Compile Include="Forms\frmDailyWords.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Forms\frmDailyWords.Designer.cs">
-      <DependentUpon>frmDailyWords.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Forms\frmDashboard.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Forms\frmDashboard.Designer.cs">
-      <DependentUpon>frmDashboard.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Forms\frmLoginRegister.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Forms\frmLoginRegister.Designer.cs">
-      <DependentUpon>frmLoginRegister.cs</DependentUpon>
-    </Compile>
     <Compile Include="Interface\ISettingsService.cs" />
     <Compile Include="Interface\IUserService.cs" />
     <Compile Include="Interface\IWordService.cs" />
+    <Compile Include="Models\Category.cs" />
+    <Compile Include="Models\Word.cs" />
+    <Compile Include="Models\Questions\Question.cs" />
+    <Compile Include="Models\Questions\MultipleChoiceQuestion.cs" />
+    <Compile Include="Models\Questions\TypingQuestion.cs" />
+    <Compile Include="Models\Questions\VoiceQuestion.cs" />
+    <Compile Include="Models\Questions\QuestionFactory.cs" />
+    <Compile Include="Interface\IWordRepository.cs" />
+    <Compile Include="Repository\WordRepository.cs" />
+    <Compile Include="Service\WordManagementService.cs" />
+    <Compile Include="Common\LevelCalculator.cs" />
+    <Compile Include="Models\LanguageInfo.cs" />
+    <Compile Include="Models\LevelProgress.cs" />
+    <Compile Include="Models\WordListItem.cs" />
+    <Compile Include="Models\Badge.cs" />
+    <Compile Include="Models\QuizResult.cs" />
+    <Compile Include="Interface\IProgressService.cs" />
+    <Compile Include="Interface\IQuizService.cs" />
+    <Compile Include="Service\ProgressService.cs" />
+    <Compile Include="Service\QuizService.cs" />
+    <Compile Include="Interface\ISpeechService.cs" />
+    <Compile Include="Interface\IStatsService.cs" />
+    <Compile Include="Models\QuizSession.cs" />
+    <Compile Include="Models\Stats.cs" />
+    <Compile Include="Service\SpeechService.cs" />
+    <Compile Include="Service\StatsService.cs" />
+    <Compile Include="UI\AppServices.cs" />
+    <Compile Include="UI\Controls\CardPanel.cs" />
+    <Compile Include="UI\Controls\ChipButton.cs" />
+    <Compile Include="UI\Controls\Chrome.cs" />
+    <Compile Include="UI\Controls\FeedbackSheet.cs" />
+    <Compile Include="UI\Controls\FlashCard.cs" />
+    <Compile Include="UI\Controls\HeroPanel.cs" />
+    <Compile Include="UI\Controls\IconPainter.cs" />
+    <Compile Include="UI\Controls\InputBox.cs" />
+    <Compile Include="UI\Controls\OptionButton.cs" />
+    <Compile Include="UI\Controls\PillButton.cs" />
+    <Compile Include="UI\Controls\ProgressTrack.cs" />
+    <Compile Include="UI\PageBase.cs" />
+    <Compile Include="UI\Pages\HomePage.cs" />
+    <Compile Include="UI\Pages\LessonPage.cs" />
+    <Compile Include="UI\Pages\LevelsPage.cs" />
+    <Compile Include="UI\Pages\LibraryPage.cs" />
+    <Compile Include="UI\Pages\LoginPage.cs" />
+    <Compile Include="UI\Pages\ProfilePage.cs" />
+    <Compile Include="UI\Pages\QuizPage.cs" />
+    <Compile Include="UI\Pages\ResultPage.cs" />
+    <Compile Include="UI\Pages\StatsPage.cs" />
+    <Compile Include="UI\Pages\WordDetailPage.cs" />
+    <Compile Include="UI\ShellForm.cs" />
+    <Compile Include="UI\Theme.cs" />
+    <Compile Include="Models\PlacementTest.cs" />
+    <Compile Include="UI\Pages\OnboardingPage.cs" />
+    <Compile Include="UI\Pages\PlacementPage.cs" />
+    <Compile Include="UI\Pages\PlacementResultPage.cs" />
+    <Compile Include="Interface\IAiService.cs" />
+    <Compile Include="Models\Ai.cs" />
+    <Compile Include="Service\AssistantService.cs" />
+    <Compile Include="Service\GeminiService.cs" />
+    <Compile Include="UI\Controls\ChatBubble.cs" />
+    <Compile Include="UI\Pages\AssistantPage.cs" />
+    <Compile Include="UI\Pages\EnrichPage.cs" />
+    <Compile Include="Common\Db.cs" />
+    <Compile Include="Common\Log.cs" />
+    <Compile Include="Interface\IRepository.cs" />
+    <Compile Include="Interface\ILogger.cs" />
+    <Compile Include="Interface\IAdminService.cs" />
+    <Compile Include="Repository\RepositoryBase.cs" />
+    <Compile Include="Repository\CategoryRepository.cs" />
+    <Compile Include="Repository\UserRepository.cs" />
+    <Compile Include="Models\UserAccount.cs" />
+    <Compile Include="Service\AdminService.cs" />
+    <Compile Include="UI\Controls\GridStyle.cs" />
+    <Compile Include="UI\Pages\AdminPage.cs" />
+    <Compile Include="UI\Pages\PasswordPage.cs" />
     <Compile Include="Program.cs" />
+    <None Include="app.manifest" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Service\SettingsService.cs" />
     <Compile Include="Service\UserService.cs" />
     <Compile Include="Service\WordService.cs" />
-    <EmbeddedResource Include="Forms\frmDailyWords.resx">
-      <DependentUpon>frmDailyWords.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\frmDashboard.resx">
-      <DependentUpon>frmDashboard.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\frmLoginRegister.resx">
-      <DependentUpon>frmLoginRegister.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
@@ -181,7 +332,14 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
-    <Analyzer Include="..\packages\DevExpress.Data.25.2.3\analyzers\dotnet\DevExpress.Generator.dll" />
+    <Analyzer Include="..\packages\DevExpress.Data.26.2.3\analyzers\dotnet\DevExpress.Generator.dll" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Import Project="..\packages\System.ValueTuple.4.6.2\build\net471\System.ValueTuple.targets" Condition="Exists('..\packages\System.ValueTuple.4.6.2\build\net471\System.ValueTuple.targets')" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\System.ValueTuple.4.6.2\build\net471\System.ValueTuple.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\System.ValueTuple.4.6.2\build\net471\System.ValueTuple.targets'))" />
+  </Target>
 </Project>

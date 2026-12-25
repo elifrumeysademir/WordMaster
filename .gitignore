@@ -361,3 +361,17 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# ---- WordMaster ----
+# Gizli bilgiler: API anahtarı ortam değişkeninde (GEMINI_API_KEY) tutulur, dosyaya yazılmaz
+*.env
+.env*
+secrets.json
+appsettings.*.local.json
+# Uygulama logları ve dışa aktarılan dosyalar
+Logs/
+*.xlsx
+# Kişisel / geçici SQL denemeleri
+SQLQuery*.sql
+*.dbmdl
+*.jfm
