@@ -1,36 +1,47 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Data;
+using WordMaster.Models;
 
 namespace WordMaster.Interface
 {
     /// <summary>
-    /// Kelime ve öğrenme işlemleri için servis arayüzü
+    /// Kelime öğrenme (SRS) işlemleri için servis arayüzü
     /// </summary>
     public interface IWordService
     {
         /// <summary>
-        /// SRS algoritmasına göre bugün öğrenilmesi/gözden geçirilmesi gereken kelimeleri getirir
+        /// Bugün çalışılacak kelimeler: önce tekrar zamanı gelenler, sonra hedef seviyedeki yeni kelimeler
         /// </summary>
-        /// <param name="userId">Kullanıcı ID</param>
-        /// <param name="count">Getirilecek kelime sayısı (varsayılan günlük hedef)</param>
-        /// <returns>Kelimelerin olduğu DataTable</returns>
         DataTable GetDailyWords(int userId, int count = 10);
 
         /// <summary>
-        /// Quiz sonrası kelime progress'ini SM-2 algoritmasına göre günceller
+        /// Seviye belirleme testi için belirli seviyeden rastgele ortak kelimeler
         /// </summary>
-        /// <param name="userId">Kullanıcı ID</param>
-        /// <param name="wordId">Kelime ID</param>
-        /// <param name="quality">Cevap kalitesi (0-5 arası)</param>
-        /// <returns>Başarı mesajı</returns>
+        List<Word> GetPlacementWords(CefrLevel level, int count);
+
+        /// <summary>
+        /// Pratik modu için sık yanlış yapılan kelimeler (GetDailyWords ile aynı sütunlar)
+        /// </summary>
+        DataTable GetWeakWords(int userId, int count);
+
+        /// <summary>
+        /// Cevaba göre kelimenin ilerlemesini SM-2 algoritmasıyla günceller (quality: 0-5)
+        /// </summary>
         string UpdateWordProgress(int userId, int wordId, int quality);
 
         /// <summary>
-        /// Kullanıcının istatistiklerini getirir (öğrenilen kelime, doğruluk oranı vs.)
+        /// Çoktan seçmeli soru için yanlış şıklar. Mümkünse aynı kelime türünden seçilir.
         /// </summary>
-        /// <param name="userId">Kullanıcı ID</param>
-        /// <returns>İstatistikleri içeren DataTable</returns>
+        List<string> GetWrongMeanings(Word word, int count);
+
+        /// <summary>
+        /// Aynı Türkçe anlama sahip tüm İngilizce kelimeler (ör. hasta: sick, patient)
+        /// </summary>
+        List<string> GetEnglishWordsForMeaning(string turkishMeaning);
+
+        /// <summary>
+        /// Toplam doğru/yanlış ve doğruluk oranı
+        /// </summary>
         DataTable GetUserStatistics(int userId);
     }
 }
